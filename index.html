@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildCorp Construction Blog - Latest Projects & Industry Insights</title>
+    <meta name="description" content="Stay updated with BuildCorp's latest construction projects, safety updates, and industry insights. Professional construction services and engineering solutions.">
+    <meta name="keywords" content="construction, building, engineering, safety, projects, infrastructure, commercial construction">
+    <meta name="author" content="BuildCorp">
+    <meta property="og:title" content="BuildCorp Construction Blog">
+    <meta property="og:description" content="Latest construction projects and industry insights from BuildCorp">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ff6b35">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🏗️ BuildCorp Blog</h1>
+            <p>Construction insights and project updates</p>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search posts..." aria-label="Search posts">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="add-post" aria-label="Add new blog post">
+            <h2>Add New Post</h2>
+            <label for="postTitle" class="sr-only">Post title</label>
+            <input type="text" id="postTitle" placeholder="Post title" aria-label="Post title">
+            <label for="postContent" class="sr-only">Post content</label>
+            <textarea id="postContent" placeholder="Write your post content..." aria-label="Post content"></textarea>
+            <div class="post-controls">
+                <select id="postCategory" aria-label="Post category">
+                    <option value="general">General</option>
+                    <option value="safety">Safety</option>
+                    <option value="projects">Projects</option>
+                    <option value="equipment">Equipment</option>
+                </select>
+                <button onclick="addPost()" aria-label="Publish new post">Publish Post</button>
+            </div>
+        </section>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-category="all">All Posts</button>
+            <button class="filter-tab" data-category="general">General</button>
+            <button class="filter-tab" data-category="safety">Safety</button>
+            <button class="filter-tab" data-category="projects">Projects</button>
+            <button class="filter-tab" data-category="equipment">Equipment</button>
+        </div>
+
+        <section class="blog-posts" id="blogPosts" aria-label="Blog posts">
+            <!-- Posts will be dynamically added here -->
+        </section>
+
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="skeleton-post">
+                <div class="skeleton-header"></div>
+                <div class="skeleton-content"></div>
+                <div class="skeleton-actions"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="pull-to-refresh" id="pullToRefresh">
+        <div class="refresh-icon">↻</div>
+        <span>Pull to refresh</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
